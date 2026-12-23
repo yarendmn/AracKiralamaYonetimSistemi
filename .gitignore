@@ -1,0 +1,20 @@
+# Build çıktıları
+bin/
+obj/
+
+# Visual Studio & VS Code dosyaları
+.vs/
+.vscode/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Paketler ve önbellek
+packages/
+*.nupkg
+
+# İşletim sistemi dosyaları
+Thumbs.db
+Desktop.ini
+.DS_Store

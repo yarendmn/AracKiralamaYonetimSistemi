@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("AracKiralamaYonetimSistemi")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+c7124e0fb1c43f4b35775677fb307b73a6a5d968")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+eefb70241fc4ea64bf4cc9633982745d850a241f")]
 [assembly: System.Reflection.AssemblyProductAttribute("AracKiralamaYonetimSistemi")]
 [assembly: System.Reflection.AssemblyTitleAttribute("AracKiralamaYonetimSistemi")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -1,0 +1,76 @@
+@startuml AracKiralamaYonetimSistemi
+skinparam classAttributeIconSize 0
+skinparam linetype ortho
+
+interface IKiralanabilir {
+    + Kirala() : bool
+    + TeslimEt() : bool
+    + MusaitMi() : bool
+}
+
+abstract class Arac {
+    - _gunlukUcret : decimal
+    + AracNo : int {readOnly}
+    + Marka : string
+    + Model : string
+    + Plaka : string
+    + KiradaMi : bool
+    + GunlukUcret : decimal
+    # Arac(aracNo: int, marka: string, model: string, plaka: string, gunlukUcret: decimal)
+    + Kirala() : bool
+    + TeslimEt() : bool
+    + MusaitMi() : bool
+    + {abstract} UcretHesapla(gun: int) : decimal
+    + {virtual} BilgileriGoster() : void
+}
+
+class Otomobil {
+    + YolcuKapasitesi : int
+    + Otomobil(aracNo: int, marka: string, model: string, plaka: string, gunlukUcret: decimal, yolcuKapasitesi: int)
+    + UcretHesapla(gun: int) : decimal
+    + BilgileriGoster() : void
+}
+
+class Motosiklet {
+    + MotorHacmi : int
+    + Motosiklet(aracNo: int, marka: string, model: string, plaka: string, gunlukUcret: decimal, motorHacmi: int)
+    + UcretHesapla(gun: int) : decimal
+    + BilgileriGoster() : void
+}
+
+class Minibus {
+    + KoltukSayisi : int
+    + Minibus(aracNo: int, marka: string, model: string, plaka: string, gunlukUcret: decimal, koltukSayisi: int)
+    + UcretHesapla(gun: int) : decimal
+    + BilgileriGoster() : void
+}
+
+class Musteri {
+    + MusteriNo : int {readOnly}
+    + Ad : string
+    + Soyad : string
+    + Telefon : string
+    + Musteri(musteriNo: int, ad: string, soyad: string, telefon: string)
+    + BilgileriGoster() : void
+}
+
+class Kiralama {
+    + KiralamaNo : int {readOnly}
+    + Musteri : Musteri {readOnly}
+    + Arac : Arac {readOnly}
+    + GunSayisi : int {readOnly}
+    + ToplamUcret : decimal {readOnly}
+    + TamamlandiMi : bool
+    + Kiralama(kiralamaNo: int, musteri: Musteri, arac: Arac, gunSayisi: int)
+    + Tamamla() : void
+    + BilgileriGoster() : void
+}
+
+Arac ..|> IKiralanabilir
+Otomobil --|> Arac
+Motosiklet --|> Arac
+Minibus --|> Arac
+Kiralama "0..*" --> "1" Musteri : musteri
+Kiralama "0..*" --> "1" Arac : arac
+
+@enduml
